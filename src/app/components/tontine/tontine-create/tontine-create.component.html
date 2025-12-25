@@ -1,0 +1,106 @@
+<div class="tontine-create">
+  <div class="container">
+    <h1>Créer une nouvelle tontine</h1>
+
+    <form [formGroup]="tontineForm" (ngSubmit)="onSubmit()" class="form">
+      <div class="form-group">
+        <label>Nom de la tontine *</label>
+        <input type="text" formControlName="nom" placeholder="Ex: Tontine mensuelle famille">
+        <div *ngIf="tontineForm.get('nom')?.invalid && tontineForm.get('nom')?.touched" class="error">
+          Le nom est requis (minimum 3 caractères)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea formControlName="description" placeholder="Description de la tontine"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type de tontine *</label>
+          <select formControlName="typeTontine" (change)="onTypeChange()">
+            <option value="STANDARD">Tontine Standard</option>
+            <option value="STOCK">Tontine Stock</option>
+            <option value="BUSINESS">Tontine Produit</option>
+          </select>
+        </div>
+
+        <div class="form-group" *ngIf="tontineForm.get('typeTontine')?.value === 'BUSINESS'">
+          <label>Produit associé *</label>
+          <select formControlName="idProduit">
+            <option value="">Sélectionner un produit</option>
+            <option *ngFor="let produit of produits" [value]="produit.idProduit">
+              {{ produit.nom }} - {{ produit.prix | number:'1.0-0' }} FCFA
+            </option>
+          </select>
+          <div *ngIf="tontineForm.get('idProduit')?.invalid && tontineForm.get('idProduit')?.touched" class="error">
+            Le produit est requis pour une tontine produit
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Montant total (FCFA) *</label>
+          <input type="number" formControlName="montantTotal" placeholder="0">
+          <div *ngIf="tontineForm.get('montantTotal')?.invalid && tontineForm.get('montantTotal')?.touched" class="error">
+            Le montant total est requis
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Contribution individuelle (FCFA) *</label>
+          <input type="number" formControlName="contributionIndividuelle" placeholder="0">
+          <div *ngIf="tontineForm.get('contributionIndividuelle')?.invalid && tontineForm.get('contributionIndividuelle')?.touched" class="error">
+            La contribution individuelle est requise
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fréquence *</label>
+          <select formControlName="frequence">
+            <option value="HEBDOMADAIRE">Hebdomadaire</option>
+            <option value="MENSUELLE">Mensuelle</option>
+            <option value="TRIMESTRIELLE">Trimestrielle</option>
+            <option value="ANNUELLE">Annuelle</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Durée (mois) *</label>
+          <input type="number" formControlName="dureeMois" placeholder="6">
+          <div *ngIf="tontineForm.get('dureeMois')?.invalid && tontineForm.get('dureeMois')?.touched" class="error">
+            La durée est requise
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="tontineForm.get('typeTontine')?.value === 'BUSINESS'">
+        <label>Nombre maximum de participants *</label>
+        <input type="number" formControlName="nombreParticipantsMax" placeholder="10" min="2">
+        <div *ngIf="tontineForm.get('nombreParticipantsMax')?.invalid && tontineForm.get('nombreParticipantsMax')?.touched" class="error">
+          Le nombre de participants est requis (minimum 2)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <input type="checkbox" formControlName="estPublique">
+          Tontine publique
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" (click)="router.navigate(['/tontines'])">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="tontineForm.invalid || loading">
+          <span *ngIf="loading" class="spinner"></span>
+          {{ loading ? 'Création...' : 'Créer la tontine' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

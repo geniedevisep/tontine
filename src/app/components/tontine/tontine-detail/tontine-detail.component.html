@@ -1,0 +1,134 @@
+<div class="tontine-detail">
+  <div class="container" *ngIf="!loading && tontine">
+    <div class="header">
+      <button class="btn btn-outline" (click)="router.navigate(['/tontines'])">← Retour</button>
+      <h1>{{ tontine.nom }}</h1>
+    </div>
+
+    <div class="main-content">
+      <div class="card main-card">
+        <div class="card-header">
+          <h2>Informations</h2>
+          <span class="badge" [ngClass]="{
+            'badge-success': tontine.statut === 'ACTIVE',
+            'badge-warning': tontine.statut === 'EN_ATTENTE',
+            'badge-danger': tontine.statut === 'TERMINEE'
+          }">
+            {{ tontine.statut }}
+          </span>
+        </div>
+        <p class="description">{{ tontine.description }}</p>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">Montant total:</span>
+            <span class="value">{{ tontine.montantTotal | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Contribution:</span>
+            <span class="value">{{ tontine.contributionIndividuelle | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Fréquence:</span>
+            <span class="value">{{ tontine.frequence }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Durée:</span>
+            <span class="value">{{ tontine.dureeMois }} mois</span>
+          </div>
+        </div>
+        <div class="actions" *ngIf="tontine.statut === 'EN_ATTENTE'">
+          <button class="btn btn-primary" (click)="participer()">Participer</button>
+          <button class="btn btn-success" (click)="activerTontine()" *ngIf="tontine.idAdmin === currentUserId">
+            Activer la tontine
+          </button>
+        </div>
+        <div class="actions" *ngIf="tontine.statut === 'ACTIVE'">
+          <button class="btn btn-primary" (click)="showContributionForm = !showContributionForm">
+            Enregistrer une contribution
+          </button>
+        </div>
+      </div>
+
+      <div class="card" *ngIf="showContributionForm && tontine.statut === 'ACTIVE'">
+        <h3>Nouvelle contribution</h3>
+        <div class="form-group">
+          <label>Montant (FCFA)</label>
+          <input type="number" [(ngModel)]="contributionForm.montant" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label>Méthode de paiement</label>
+          <select [(ngModel)]="contributionForm.methode">
+            <option value="ESPECES">Espèces</option>
+            <option value="MOBILE_MONEY">Mobile Money</option>
+            <option value="VIREMENT">Virement</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-outline" (click)="showContributionForm = false">Annuler</button>
+          <button class="btn btn-primary" (click)="enregistrerContribution()">Enregistrer</button>
+        </div>
+      </div>
+
+      <div class="card" *ngIf="rapport">
+        <h3>Rapport</h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">Participants:</span>
+            <span class="value">{{ rapport.nombreParticipants }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Total contributions:</span>
+            <span class="value">{{ rapport.totalContributions | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Tours effectués:</span>
+            <span class="value">{{ rapport.toursEffectues }} / {{ rapport.nombreTours }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Participants ({{ participants.length }})</h3>
+        <div class="participants-list">
+          <div *ngFor="let participant of participants" class="participant-item">
+            <div>
+              <strong>Utilisateur #{{ participant.idUtilisateur }}</strong>
+              <span class="badge" *ngIf="participant.role === 'admin'">Admin</span>
+            </div>
+            <div class="participant-stats">
+              <span>Contribué: {{ participant.totalContribue || 0 | number:'1.0-0' }} FCFA</span>
+              <span>Reçu: {{ participant.totalRecu || 0 | number:'1.0-0' }} FCFA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tours ({{ tours.length }})</h3>
+        <div class="tours-list">
+          <div *ngFor="let tour of tours" class="tour-item">
+            <div>
+              <strong>Tour #{{ tour.numeroTour }}</strong>
+              <span class="badge" [ngClass]="{
+                'badge-success': tour.statut === 'effectue',
+                'badge-warning': tour.statut === 'en_attente'
+              }">
+                {{ tour.statut }}
+              </span>
+            </div>
+            <div class="tour-info">
+              <span>Bénéficiaire: Utilisateur #{{ tour.idBeneficiaire }}</span>
+              <span>Montant: {{ tour.montant | number:'1.0-0' }} FCFA</span>
+              <span>Date prévue: {{ tour.datePrevue | date:'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+  </div>
+</div>
+

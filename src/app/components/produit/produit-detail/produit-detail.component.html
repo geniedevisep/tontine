@@ -1,0 +1,63 @@
+<div class="produit-detail">
+  <div class="container" *ngIf="!loading && produit">
+    <button class="btn btn-outline" (click)="router.navigate(['/produits'])">← Retour</button>
+
+    <div class="product-main">
+      <div class="product-image-large">
+        <span *ngIf="!produit.images">📦</span>
+      </div>
+      <div class="product-info">
+        <h1>{{ produit.nom }}</h1>
+        <div class="price-section">
+          <span class="price">{{ produit.prix | number:'1.0-0' }} FCFA</span>
+          <span *ngIf="produit.noteMoyenne" class="rating">⭐ {{ produit.noteMoyenne | number:'1.1-1' }} ({{ produit.nombreNotes }} avis)</span>
+        </div>
+        <p class="description">{{ produit.description }}</p>
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="label">Stock:</span>
+            <span class="value" [ngClass]="{'in-stock': produit.quantiteStock! > 0, 'out-of-stock': produit.quantiteStock === 0}">
+              {{ produit.quantiteStock }} disponible(s)
+            </span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" (click)="commander()" [disabled]="produit.quantiteStock === 0">
+            Commander
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tontines-section" *ngIf="tontines.length > 0">
+      <h2>Tontines disponibles pour ce produit</h2>
+      <div class="tontines-grid">
+        <div *ngFor="let tontine of tontines" class="card" (click)="router.navigate(['/tontines', tontine.idTontine])">
+          <h3>{{ tontine.nom }}</h3>
+          <p>{{ tontine.montantTotal | number:'1.0-0' }} FCFA</p>
+          <span class="badge" [ngClass]="{'badge-success': tontine.statut === 'ACTIVE', 'badge-warning': tontine.statut === 'EN_ATTENTE'}">
+            {{ tontine.statut }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="avis-section" *ngIf="avis.length > 0">
+      <h2>Avis ({{ avis.length }})</h2>
+      <div class="avis-list">
+        <div *ngFor="let avi of avis" class="card">
+          <div class="avis-header">
+            <strong>Utilisateur #{{ avi.idAuteur }}</strong>
+            <span class="rating">⭐ {{ avi.valeur }}/5</span>
+          </div>
+          <p *ngIf="avi.commentaire">{{ avi.commentaire }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+  </div>
+</div>
+

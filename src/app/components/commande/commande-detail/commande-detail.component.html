@@ -1,0 +1,79 @@
+<div class="commande-detail">
+  <div class="container" *ngIf="!loading && commande">
+    <button class="btn btn-outline" (click)="router.navigate(['/commandes'])">← Retour</button>
+
+    <div class="card">
+      <div class="card-header">
+        <h1>Commande #{{ commande.idCommande }}</h1>
+        <span class="badge" [ngClass]="{
+          'badge-warning': commande.statut === 'pending',
+          'badge-info': commande.statut === 'confirmed',
+          'badge-success': commande.statut === 'delivered',
+          'badge-danger': commande.statut === 'cancelled'
+        }">
+          {{ commande.statut }}
+        </span>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Montant total:</span>
+          <span class="value">{{ commande.montantTotal | number:'1.0-0' }} FCFA</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Méthode de paiement:</span>
+          <span class="value">{{ commande.methodePaiement }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Date de création:</span>
+          <span class="value">{{ commande.creeLe | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+      </div>
+
+      <div class="actions" *ngIf="commande.statut === 'pending'">
+        <button class="btn btn-success" (click)="changerStatut('confirmed')" 
+                *ngIf="commande.idVendeur === currentUserId">Confirmer</button>
+        <button class="btn btn-danger" (click)="changerStatut('cancelled')">Annuler</button>
+      </div>
+    </div>
+
+    <div class="card" *ngIf="commande.lignes && commande.lignes.length > 0">
+      <h2>Produits</h2>
+      <div class="lignes-list">
+        <div *ngFor="let ligne of commande.lignes" class="ligne-item">
+          <div>
+            <strong>Produit #{{ ligne.idProduit }}</strong>
+            <p>Quantité: {{ ligne.quantite }}</p>
+          </div>
+          <span class="price">{{ ligne.prixTotal | number:'1.0-0' }} FCFA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" *ngIf="echeancier.length > 0">
+      <h2>Échéancier de paiement</h2>
+      <div class="echeancier-list">
+        <div *ngFor="let echeance of echeancier" class="echeance-item">
+          <div>
+            <strong>Échéance #{{ echeance.numeroEcheance }}</strong>
+            <p>Date: {{ echeance.dateEcheance | date:'dd/MM/yyyy' }}</p>
+          </div>
+          <div>
+            <span class="amount">{{ echeance.montant | number:'1.0-0' }} FCFA</span>
+            <span class="badge" [ngClass]="{
+              'badge-success': echeance.statut === 'paid',
+              'badge-warning': echeance.statut === 'pending'
+            }">
+              {{ echeance.statut }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+  </div>
+</div>
+

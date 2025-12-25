@@ -1,0 +1,75 @@
+.commande-detail {
+  padding: 40px 0;
+
+  .card {
+    margin-bottom: 24px;
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        color: #2d3748;
+      }
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+
+      .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .label {
+          color: #718096;
+          font-size: 14px;
+        }
+
+        .value {
+          color: #2d3748;
+          font-size: 18px;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+  }
+
+  .lignes-list,
+  .echeancier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ligne-item,
+  .echeance-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f2f6f9;
+    border-radius: 8px;
+
+    .price,
+    .amount {
+      font-size: 18px;
+      font-weight: 600;
+      color: #006667;
+    }
+  }
+}
+

@@ -1,0 +1,62 @@
+<div class="dashboard">
+  <div class="hero-section">
+    <div class="container">
+      <h1>Bienvenue sur Tontine Plus</h1>
+      <p>Gérez vos tontines et découvrez notre marketplace</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" (click)="router.navigate(['/tontines/create'])">Créer une tontine</button>
+        <button class="btn btn-secondary" (click)="router.navigate(['/produits'])">Explorer le marketplace</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="section">
+      <h2>Tontines publiques</h2>
+      <div *ngIf="loading" class="loading">
+        <div class="spinner"></div>
+      </div>
+      <div *ngIf="!loading && tontinesPubliques.length === 0" class="empty-state">
+        <p>Aucune tontine publique disponible</p>
+      </div>
+      <div *ngIf="!loading" class="grid">
+        <div *ngFor="let tontine of tontinesPubliques" class="card" (click)="voirTontine(tontine.idTontine!)">
+          <h3>{{ tontine.nom }}</h3>
+          <p class="description">{{ tontine.description }}</p>
+          <div class="card-footer">
+            <span class="badge" [ngClass]="{'badge-success': tontine.statut === 'ACTIVE', 'badge-warning': tontine.statut === 'EN_ATTENTE'}">
+              {{ tontine.statut }}
+            </span>
+            <span class="amount">{{ tontine.montantTotal | number:'1.0-0' }} FCFA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Produits récents</h2>
+      <div *ngIf="loading" class="loading">
+        <div class="spinner"></div>
+      </div>
+      <div *ngIf="!loading && produitsRecents.length === 0" class="empty-state">
+        <p>Aucun produit disponible</p>
+      </div>
+      <div *ngIf="!loading" class="grid">
+        <div *ngFor="let produit of produitsRecents" class="card" (click)="voirProduit(produit.idProduit!)">
+          <div class="product-image">
+            <span *ngIf="!produit.images">📦</span>
+          </div>
+          <h3>{{ produit.nom }}</h3>
+          <p class="price">{{ produit.prix | number:'1.0-0' }} FCFA</p>
+          <div class="card-footer">
+            <span *ngIf="produit.noteMoyenne" class="rating">⭐ {{ produit.noteMoyenne | number:'1.1-1' }}</span>
+            <span class="stock" [ngClass]="{'in-stock': produit.quantiteStock! > 0, 'out-of-stock': produit.quantiteStock === 0}">
+              {{ produit.quantiteStock }} en stock
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+

@@ -1,0 +1,100 @@
+.tontine-detail {
+  padding: 40px 0;
+
+  .header {
+    margin-bottom: 32px;
+
+    h1 {
+      font-size: 32px;
+      margin: 16px 0;
+      color: #2d3748;
+    }
+  }
+
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .main-card {
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+
+      h2 {
+        margin: 0;
+        font-size: 24px;
+        color: #2d3748;
+      }
+    }
+
+    .description {
+      color: #718096;
+      margin-bottom: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+
+      .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .label {
+          color: #718096;
+          font-size: 14px;
+        }
+
+        .value {
+          color: #2d3748;
+          font-size: 18px;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+  }
+
+  .participants-list,
+  .tours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .participant-item,
+  .tour-item {
+    padding: 16px;
+    background: #f2f6f9;
+    border-radius: 8px;
+
+    .participant-stats,
+    .tour-info {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 14px;
+      color: #718096;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+}
+

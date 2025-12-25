@@ -1,0 +1,78 @@
+<div class="commande-create">
+  <div class="container">
+    <h1>Nouvelle commande</h1>
+
+    <div class="form-layout">
+      <form [formGroup]="commandeForm" (ngSubmit)="onSubmit()" class="form">
+        <div class="form-group">
+          <label>Méthode de paiement *</label>
+          <select formControlName="methodePaiement">
+            <option value="CASH">Espèces</option>
+            <option value="MOBILE_MONEY">Mobile Money</option>
+            <option value="VIREMENT">Virement</option>
+            <option value="installment">Paiement en plusieurs fois</option>
+            <option value="tontine">Paiement par tontine</option>
+          </select>
+        </div>
+
+        <div class="form-group" *ngIf="commandeForm.get('methodePaiement')?.value === 'tontine'">
+          <label>ID Tontine</label>
+          <input type="number" formControlName="idTontine" placeholder="ID de la tontine">
+        </div>
+
+        <div class="form-group">
+          <label>Adresse de livraison</label>
+          <textarea formControlName="adresseLivraison" placeholder="Adresse complète"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea formControlName="notes" placeholder="Notes supplémentaires"></textarea>
+        </div>
+
+        <div class="total-section">
+          <h3>Total: {{ calculerTotal() | number:'1.0-0' }} FCFA</h3>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" (click)="router.navigate(['/commandes'])">Annuler</button>
+          <button type="submit" class="btn btn-primary" [disabled]="commandeForm.invalid || lignes.length === 0 || loading">
+            {{ loading ? 'Création...' : 'Créer la commande' }}
+          </button>
+        </div>
+      </form>
+
+      <div class="produits-section">
+        <h2>Produits disponibles</h2>
+        <div class="produits-list">
+          <div *ngFor="let produit of produits" class="produit-item" (click)="ajouterProduit(produit)">
+            <div>
+              <strong>{{ produit.nom }}</strong>
+              <p>{{ produit.prix | number:'1.0-0' }} FCFA</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary">+ Ajouter</button>
+          </div>
+        </div>
+
+        <div class="lignes-section" *ngIf="lignes.length > 0">
+          <h3>Produits sélectionnés</h3>
+          <div class="lignes-list">
+            <div *ngFor="let ligne of lignes; let i = index" class="ligne-item">
+              <div>
+                <strong>{{ ligne.produit.nom }}</strong>
+                <p>Quantité: {{ ligne.quantite }} × {{ ligne.produit.prix | number:'1.0-0' }} FCFA</p>
+              </div>
+              <div class="ligne-actions">
+                <button type="button" class="btn btn-sm" (click)="diminuerQuantite(i)" [disabled]="ligne.quantite <= 1">-</button>
+                <span>{{ ligne.quantite }}</span>
+                <button type="button" class="btn btn-sm" (click)="augmenterQuantite(i)">+</button>
+                <button type="button" class="btn btn-sm btn-danger" (click)="retirerProduit(i)">×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

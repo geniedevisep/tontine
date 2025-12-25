@@ -1,0 +1,53 @@
+<div class="commande-list">
+  <div class="container">
+    <div class="header">
+      <h1>Mes commandes</h1>
+      <button class="btn btn-primary" (click)="creerCommande()">+ Nouvelle commande</button>
+    </div>
+
+    <div class="filters">
+      <button class="btn" [ngClass]="{'btn-primary': filter === 'acheteur', 'btn-outline': filter !== 'acheteur'}" 
+              (click)="filter = 'acheteur'; loadCommandes()">Mes achats</button>
+      <button class="btn" [ngClass]="{'btn-primary': filter === 'vendeur', 'btn-outline': filter !== 'vendeur'}" 
+              (click)="filter = 'vendeur'; loadCommandes()">Mes ventes</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="!loading && commandes.length === 0" class="empty-state">
+      <p>Aucune commande</p>
+    </div>
+
+    <div *ngIf="!loading" class="commandes-list">
+      <div *ngFor="let commande of commandes" class="card" (click)="voirDetail(commande.idCommande!)">
+        <div class="commande-header">
+          <div>
+            <h3>Commande #{{ commande.idCommande }}</h3>
+            <p class="date">{{ commande.creeLe | date:'dd/MM/yyyy HH:mm' }}</p>
+          </div>
+          <span class="badge" [ngClass]="{
+            'badge-warning': commande.statut === 'pending',
+            'badge-info': commande.statut === 'confirmed',
+            'badge-success': commande.statut === 'delivered',
+            'badge-danger': commande.statut === 'cancelled'
+          }">
+            {{ commande.statut }}
+          </span>
+        </div>
+        <div class="commande-body">
+          <div class="info-item">
+            <span class="label">Montant total:</span>
+            <span class="value">{{ commande.montantTotal | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Méthode de paiement:</span>
+            <span class="value">{{ commande.methodePaiement }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

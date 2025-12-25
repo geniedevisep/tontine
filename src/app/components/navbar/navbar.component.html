@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-brand" (click)="navigateTo('/')">
+      <h2>Tontine Plus</h2>
+    </div>
+    <ul class="navbar-menu">
+      <li><a (click)="navigateTo('/')" class="nav-link">Accueil</a></li>
+      <li><a (click)="navigateTo('/tontines')" class="nav-link">Tontines</a></li>
+      <li><a (click)="navigateTo('/produits')" class="nav-link">Marketplace</a></li>
+      <li><a (click)="navigateTo('/commandes')" class="nav-link">Commandes</a></li>
+      <li class="notification-icon">
+        <a (click)="navigateTo('/notifications')" class="nav-link">
+          <span>🔔</span>
+          <span class="badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+

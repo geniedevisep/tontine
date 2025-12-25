@@ -1,0 +1,33 @@
+<div class="notification">
+  <div class="container">
+    <div class="header">
+      <h1>Notifications</h1>
+      <button class="btn btn-outline" (click)="marquerToutesCommeLues()">Tout marquer comme lu</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="!loading && notifications.length === 0" class="empty-state">
+      <p>Aucune notification</p>
+    </div>
+
+    <div *ngIf="!loading" class="notifications-list">
+      <div *ngFor="let notif of notifications" class="card" [ngClass]="{'unread': !notif.estLue}">
+        <div class="notification-header">
+          <h3>{{ notif.titre }}</h3>
+          <span *ngIf="!notif.estLue" class="badge badge-info">Nouveau</span>
+        </div>
+        <p>{{ notif.message }}</p>
+        <div class="notification-footer">
+          <span class="date">{{ notif.creeLe | date:'dd/MM/yyyy HH:mm' }}</span>
+          <button *ngIf="!notif.estLue" class="btn btn-sm btn-outline" (click)="marquerCommeLue(notif.idNotification!)">
+            Marquer comme lu
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

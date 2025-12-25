@@ -1,0 +1,77 @@
+.commande-list {
+  padding: 40px 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+
+  h1 {
+    font-size: 32px;
+    color: #2d3748;
+    margin: 0;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.commandes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  cursor: pointer;
+
+  .commande-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      color: #2d3748;
+    }
+
+    .date {
+      color: #718096;
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+
+  .commande-body {
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+
+      .label {
+        color: #718096;
+      }
+
+      .value {
+        color: #2d3748;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
+

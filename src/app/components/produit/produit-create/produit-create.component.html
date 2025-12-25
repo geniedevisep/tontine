@@ -1,0 +1,62 @@
+<div class="produit-create">
+  <div class="container">
+    <h1>Ajouter un nouveau produit</h1>
+
+    <form [formGroup]="produitForm" (ngSubmit)="onSubmit()" class="form">
+      <div class="form-group">
+        <label>Nom du produit *</label>
+        <input type="text" formControlName="nom" placeholder="Ex: Smartphone Samsung">
+        <div *ngIf="produitForm.get('nom')?.invalid && produitForm.get('nom')?.touched" class="error">
+          Le nom est requis (minimum 3 caractères)
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea formControlName="description" placeholder="Description du produit"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prix (FCFA) *</label>
+          <input type="number" formControlName="prix" placeholder="0">
+          <div *ngIf="produitForm.get('prix')?.invalid && produitForm.get('prix')?.touched" class="error">
+            Le prix est requis
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Quantité en stock *</label>
+          <input type="number" formControlName="quantiteStock" placeholder="0" min="0">
+          <div *ngIf="produitForm.get('quantiteStock')?.invalid && produitForm.get('quantiteStock')?.touched" class="error">
+            La quantité est requise
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Catégorie</label>
+        <select formControlName="idCategorie">
+          <option value="">Sélectionner une catégorie</option>
+          <option *ngFor="let cat of categories" [value]="cat.idCategorie">
+            {{ cat.nom }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Images (URLs séparées par des virgules)</label>
+        <input type="text" formControlName="images" placeholder="https://example.com/image1.jpg, https://example.com/image2.jpg">
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" (click)="router.navigate(['/produits'])">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="produitForm.invalid || loading">
+          <span *ngIf="loading" class="spinner"></span>
+          {{ loading ? 'Création...' : 'Créer le produit' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

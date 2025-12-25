@@ -1,0 +1,56 @@
+<div class="tontine-list">
+  <div class="container">
+    <div class="header">
+      <h1>Liste des tontines</h1>
+      <button class="btn btn-primary" (click)="creerTontine()">+ Créer une tontine</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="!loading && tontines.length === 0" class="empty-state">
+      <p>Aucune tontine disponible</p>
+      <button class="btn btn-primary" (click)="creerTontine()">Créer la première tontine</button>
+    </div>
+
+    <div *ngIf="!loading" class="grid">
+      <div *ngFor="let tontine of tontines" class="card" (click)="voirDetail(tontine.idTontine!)">
+        <div class="card-header">
+          <h3>{{ tontine.nom }}</h3>
+          <span class="badge" [ngClass]="{
+            'badge-success': tontine.statut === 'ACTIVE',
+            'badge-warning': tontine.statut === 'EN_ATTENTE',
+            'badge-danger': tontine.statut === 'TERMINEE'
+          }">
+            {{ tontine.statut }}
+          </span>
+        </div>
+        <p class="description">{{ tontine.description }}</p>
+        <div class="card-body">
+          <div class="info-item">
+            <span class="label">Montant total:</span>
+            <span class="value">{{ tontine.montantTotal | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Contribution:</span>
+            <span class="value">{{ tontine.contributionIndividuelle | number:'1.0-0' }} FCFA</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Fréquence:</span>
+            <span class="value">{{ tontine.frequence }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Durée:</span>
+            <span class="value">{{ tontine.dureeMois }} mois</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span *ngIf="tontine.typeTontine" class="type-badge">{{ tontine.typeTontine }}</span>
+          <span *ngIf="tontine.estPublique" class="public-badge">Publique</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

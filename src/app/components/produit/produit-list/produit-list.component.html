@@ -1,0 +1,51 @@
+<div class="produit-list">
+  <div class="container">
+    <div class="header">
+      <h1>Marketplace</h1>
+      <button class="btn btn-primary" (click)="creerProduit()">+ Ajouter un produit</button>
+    </div>
+
+    <div class="filters">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchQuery" placeholder="Rechercher un produit..." (keyup.enter)="rechercher()">
+        <button class="btn btn-primary" (click)="rechercher()">Rechercher</button>
+      </div>
+      <div class="category-filter">
+        <select [(ngModel)]="selectedCategory" (change)="rechercher()">
+          <option [value]="null">Toutes les catégories</option>
+          <option *ngFor="let cat of categories" [value]="cat.idCategorie">
+            {{ cat.nom }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="!loading && produits.length === 0" class="empty-state">
+      <p>Aucun produit trouvé</p>
+    </div>
+
+    <div *ngIf="!loading" class="grid">
+      <div *ngFor="let produit of produits" class="card" (click)="voirDetail(produit.idProduit!)">
+        <div class="product-image">
+          <span *ngIf="!produit.images">📦</span>
+        </div>
+        <h3>{{ produit.nom }}</h3>
+        <p class="description">{{ produit.description }}</p>
+        <div class="price-rating">
+          <span class="price">{{ produit.prix | number:'1.0-0' }} FCFA</span>
+          <span *ngIf="produit.noteMoyenne" class="rating">⭐ {{ produit.noteMoyenne | number:'1.1-1' }}</span>
+        </div>
+        <div class="card-footer">
+          <span class="stock" [ngClass]="{'in-stock': produit.quantiteStock! > 0, 'out-of-stock': produit.quantiteStock === 0}">
+            {{ produit.quantiteStock }} en stock
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
